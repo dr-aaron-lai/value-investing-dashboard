@@ -1,0 +1,49 @@
+/* 独立 HTML 模式的默认样式变量：补上 Claude 看板环境原本提供的 --color-* 与 --cds-* 变量。
+   由 scripts/build_page.py --standalone 内联进 standalone.html。 */
+:root {
+  --color-fg: #0F1E36;
+  --color-fg-muted: #5B6575;
+  --color-panel: #FFFFFF;
+  --color-border-line: #E4E0D6;
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-anthropic-serif: Georgia, "Times New Roman", serif;
+  --cds-font-size-caption: 12px;
+  --cds-font-size-body: 15px;
+  --cds-font-size-heading: 17px;
+  --cds-font-size-title: 20px;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 14px;
+  --cds-gap-lg: 20px;
+  --cds-gap-xl: 28px;
+  --cds-pad-sm: 6px;
+  --cds-pad-md: 10px;
+  --cds-pad-lg: 16px;
+  --cds-radius: 10px;
+  --cds-text-secondary: #5B6575;
+  --cds-chart-grid: #ECE8DF;
+  --cds-chart-axis: #9AA1AD;
+  --cds-chart-reference: #9AA1AD;
+  --cds-surface-popover: #FFFFFF;
+  --cds-border: #E4E0D6;
+  --cds-shadow-popover: 0 2px 8px rgba(15, 30, 54, 0.12);
+}
+html { background: #FBF9F4; }
+body { margin: 0 auto; padding: 32px 20px 48px; max-width: 1180px; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #E8EAEE;
+    --color-fg-muted: #A3AAB6;
+    --color-panel: #16243B;
+    --color-border-line: #2A3A55;
+    --cds-text-secondary: #A3AAB6;
+    --cds-chart-grid: #24334C;
+    --cds-chart-axis: #6E7787;
+    --cds-chart-reference: #6E7787;
+    --cds-surface-popover: #16243B;
+    --cds-border: #2A3A55;
+  }
+  html { background: #0F1E36; }
+}

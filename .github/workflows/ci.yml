@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.x"]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+
+      - name: Compile Python scripts
+        run: python -m py_compile scripts/*.py
+
+      - name: Install test dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: tests
+
+      - name: Build the example dashboard
+        run: python -B scripts/build_page.py assets/example/content.json out --standalone assets/example --d3 tests/node_modules/d3/dist/d3.min.js
+
+      - name: Check every calculation and number
+        run: node scripts/test_calcs.js out/index.html assets/example
+
+      - name: Render the standalone page
+        run: node tests/check_standalone.js out/standalone.html
+
+      - name: Weekly prices match the committed example
+        run: |
+          python -B scripts/price_history.py --from-csv assets/example/daily_prices.csv assets/example/fin.csv out/prices.csv
+          diff out/prices.csv assets/example/prices.csv
+
+      - name: SEC script refuses to run without contact info
+        run: |
+          set +e
+          env -u SEC_USER_AGENT python -B scripts/sec_facts.py AAPL out/fin.csv > out/sec.log 2>&1
+          code=$?
+          set -e
+          cat out/sec.log
+          test "$code" -ne 0
+          grep -q SEC_USER_AGENT out/sec.log

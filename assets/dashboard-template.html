@@ -1,0 +1,715 @@
+<meta name="dash-one-writer">
+<style>
+.bs{--bs-c1:var(--color-fg);--bs-c2:#A8823A;--bs-c3:#4F7CB0;--bs-c4:#7A6A9E;--bs-c5:#7A818F;--bs-up:#2F6FB0;--bs-down:#9E4A12;--bs-gold:#7E6024;--bs-gold-fill:#C9A45C;
+  font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",var(--font-anthropic-sans),sans-serif;color:var(--color-fg);font-variant-numeric:tabular-nums}
+.bs-serif{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",var(--font-anthropic-serif),serif;font-weight:400}
+.bs-eyebrow{display:inline-block;border-left:3px solid var(--bs-gold-fill);padding-left:8px;color:var(--bs-gold);font-size:var(--cds-font-size-caption);letter-spacing:.06em}
+.bs h1{font-size:28px;margin:6px 0 4px;line-height:1.25}
+.bs h2{font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.bs h3{font-size:var(--cds-font-size-body);margin:0;font-weight:var(--cds-font-weight-medium)}
+.bs-meta{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-md)}
+.bs-lede{font-size:var(--cds-font-size-heading);line-height:1.6;margin:0 0 var(--cds-gap-lg);max-width:62em}
+.bs-lede b{font-weight:var(--cds-font-weight-medium)}
+.bs-section{margin:0 0 calc(var(--cds-gap-xl) * 1.2)}
+.bs-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.bs-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.bs-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.bs-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.bs-kpi .k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bs-kpi .v{font-size:26px;line-height:1.2;margin:4px 0 2px}
+.bs-kpi .s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bs-chart{position:relative;min-height:200px;margin-top:var(--cds-gap-sm)}
+.bs-chart svg{display:block;overflow:visible}
+.bs-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--cds-gap-sm);flex-wrap:wrap}
+.bs-big{font-size:22px}
+.bs-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0;line-height:1.55}
+.bs-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:4px}
+.bs-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.bs-sw.c1{background:var(--bs-c1)}.bs-sw.c2{background:var(--bs-c2)}.bs-sw.c3{background:var(--bs-c3)}.bs-sw.c4{background:var(--bs-c4)}
+.bs-sw.line{height:2px;width:14px;vertical-align:3px}
+.bs-axis text{fill:var(--cds-text-secondary);font-size:11px}
+.bs-grid line{stroke:var(--cds-chart-grid)}
+.bs-zero{stroke:var(--cds-chart-axis)}
+.bs-ref{stroke:var(--cds-chart-reference);stroke-dasharray:4 3}
+.bs-reflabel,.bs-vlabel{fill:var(--cds-text-secondary);font-size:11px}
+.bs-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:4px 8px;font-size:12px;white-space:nowrap;z-index:2}
+.bs-wrap{overflow-x:auto}
+.bs table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.bs th,.bs td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.bs th:first-child,.bs td:first-child{text-align:left}
+.bs th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.bs-up{color:var(--bs-up)}.bs-down{color:var(--bs-down)}
+.bs ul{margin:var(--cds-gap-xs) 0 0;padding-left:1.2em;line-height:1.7}
+.bs p{line-height:1.7}
+.bs details{margin-top:var(--cds-gap-md)}
+.bs summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.bs-tag{display:inline-block;border:1px solid var(--bs-gold-fill);color:var(--bs-gold);border-radius:999px;padding:0 8px;font-size:11px;margin-left:6px}
+.bs-gap{border-left:3px solid var(--bs-gold-fill);padding:var(--cds-pad-sm) var(--cds-pad-md);background:var(--color-panel);font-size:var(--cds-font-size-caption);line-height:1.6;margin-bottom:var(--cds-gap-md)}
+.bs-disc{font-size:11px;color:var(--color-fg-muted);border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-md);line-height:1.6}
+</style>
+
+<div class="bs">
+<header class="bs-section" id="top">
+  <span class="bs-eyebrow">{{BRAND}}</span>
+  <h1 class="bs-serif">{{TITLE}}</h1>
+  <p class="bs-meta">{{META}}</p>
+  <p class="bs-lede">{{LP_LABEL}}营收 <b data-draw="val" data-source="fin" data-field="revenue" data-where="period={{LP}}" data-fmt="mn">—</b> 百万美元，GAAP 净利率仅 <b data-draw="val" data-source="ratios" data-field="net_margin" data-where="period={{LP}}" data-fmt="p1">—</b>%，负债权益比 <b data-draw="val" data-source="ratios" data-field="de" data-where="period={{LP}}" data-fmt="x2">—</b> 倍{{DE_CAVEAT}}。当前股价 <b data-draw="val" data-source="market" data-field="value" data-where="key=price" data-fmt="usd">—</b> 美元，是 DCF 基准估值 <b data-draw="val" data-source="dcf" data-field="per_share" data-where="scenario=base" data-fmt="usd">—</b> 美元的 <b data-draw="val" data-source="dcf" data-field="price_to_value" data-where="scenario=base" data-fmt="x2">—</b> 倍——<b>{{LEDE_CONCLUSION}}</b></p>
+
+  <div class="bs-kpis" id="kpis">
+    <div class="bs-card bs-kpi"><div class="k">股价（{{PRICE_DATE}}）</div><div class="v bs-serif">$<span data-draw="val" data-source="market" data-field="value" data-where="key=price" data-fmt="usd">—</span></div><div class="s">市值 <span data-draw="val" data-source="valuation" data-field="mcap_bn" data-row="0" data-fmt="p1">—</span> 十亿美元</div></div>
+    <div class="bs-card bs-kpi"><div class="k">{{LP_SHORT}} 营收</div><div class="v bs-serif"><span data-draw="val" data-source="fin" data-field="revenue" data-where="period={{LP}}" data-fmt="mn">—</span></div><div class="s">{{PREV_FY_LABEL}}：<span data-draw="val" data-source="fin" data-field="revenue" data-where="period={{PREV_FY}}" data-fmt="mn">—</span></div></div>
+    <div class="bs-card bs-kpi"><div class="k">PE（GAAP，TTM）</div><div class="v bs-serif"><span data-draw="val" data-source="valuation" data-field="pe_gaap" data-row="0" data-fmt="p1">—</span>×</div><div class="s">调整后 <span data-draw="val" data-source="valuation" data-field="pe_adj" data-row="0" data-fmt="p1">—</span>× · {{FWD_LABEL}} <span data-draw="val" data-source="valuation" data-field="pe_fwd" data-row="0" data-fmt="p1">—</span>×</div></div>
+    <div class="bs-card bs-kpi"><div class="k">投行平均目标价</div><div class="v bs-serif">$<span data-draw="val" data-source="analyst_summary" data-field="mean" data-row="0" data-fmt="usd">—</span></div><div class="s"><span data-draw="val" data-source="analyst_summary" data-field="count" data-row="0" data-fmt="int">—</span> 家机构 · 较现价 <span data-draw="val" data-source="analyst_summary" data-field="upside_mean" data-row="0" data-fmt="sp1">—</span>%</div></div>
+    <div class="bs-card bs-kpi"><div class="k">DCF 基准估值</div><div class="v bs-serif">$<span data-draw="val" data-source="dcf" data-field="per_share" data-where="scenario=base" data-fmt="usd">—</span></div><div class="s">较现价 <span data-draw="val" data-source="dcf" data-field="upside" data-where="scenario=base" data-fmt="sp1">—</span>%</div></div>
+  </div>
+</header>
+
+<section class="bs-section" id="profile">
+  <h2 class="bs-serif">公司简介与商业模式</h2>
+  <div class="bs-grid2">
+{{PROFILE_HTML}}
+  </div>
+</section>
+
+<section class="bs-section" id="history">
+  <h2 class="bs-serif">财务表现：营收、利润与现金流</h2>
+  {{DATA_GAP_HTML}}
+  <div class="bs-grid3">
+    <div class="bs-card" id="chart-revenue">
+      <div class="bs-head"><h3>营收</h3><span class="bs-big bs-serif" data-draw="val" data-source="fin" data-field="revenue" data-where="period={{LP}}" data-fmt="mn">—</span></div>
+      <div class="bs-chart" data-draw="ch-revenue" data-source="fin"></div>
+      <p class="bs-note">{{NOTE_REVENUE}}</p>
+    </div>
+    <div class="bs-card" id="chart-netincome">
+      <div class="bs-head"><h3>净利润</h3><span class="bs-big bs-serif" data-draw="val" data-source="fin" data-field="net_income" data-where="period={{LP}}" data-fmt="mn">—</span></div>
+      <div class="bs-chart" data-draw="ch-ni" data-source="fin"></div>
+      <div class="bs-legend"><span><i class="bs-sw c1"></i>GAAP 净利润</span><span><i class="bs-sw c2"></i>调整后净利润（公司口径）</span></div>
+      <p class="bs-note">{{NOTE_NI}}</p>
+    </div>
+    <div class="bs-card" id="chart-cashflow">
+      <div class="bs-head"><h3>现金流</h3><span class="bs-big bs-serif" data-draw="val" data-source="fin" data-field="ocf" data-where="period={{LP}}" data-fmt="mn">—</span></div>
+      <div class="bs-chart" data-draw="ch-cf" data-source="fin ratios"></div>
+      <div class="bs-legend"><span><i class="bs-sw c1"></i>经营现金流</span><span><i class="bs-sw c2"></i>自由现金流（经营现金流 − 资本开支）</span><span><i class="bs-sw c3"></i>并购现金支出</span></div>
+      <p class="bs-note">经营现金流已扣除利息。{{NOTE_CF}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="bs-section" id="ratios">
+  <h2 class="bs-serif">巴菲特关心的六个比率</h2>
+  <div class="bs-grid3">
+    <div class="bs-card" id="chart-gm">
+      <div class="bs-head"><h3>毛利率</h3><span class="bs-big bs-serif"><span data-draw="val" data-source="ratios" data-field="gross_margin" data-where="period={{LP}}" data-fmt="p1">—</span>%</span></div>
+      <div class="bs-chart" data-draw="ch-gm" data-source="ratios"></div>
+      <p class="bs-note">毛利 ÷ 营收。{{NOTE_GM}}</p>
+    </div>
+    <div class="bs-card" id="chart-nm">
+      <div class="bs-head"><h3>净利润率</h3><span class="bs-big bs-serif"><span data-draw="val" data-source="ratios" data-field="net_margin" data-where="period={{LP}}" data-fmt="p1">—</span>%</span></div>
+      <div class="bs-chart" data-draw="ch-nm" data-source="ratios"></div>
+      <div class="bs-legend"><span><i class="bs-sw c1 line"></i>GAAP</span><span><i class="bs-sw c2 line"></i>调整后</span></div>
+    </div>
+    <div class="bs-card" id="chart-roe">
+      <div class="bs-head"><h3>ROE 净资产收益率</h3><span class="bs-big bs-serif"><span data-draw="val" data-source="ratios" data-field="roe" data-where="period={{LP}}" data-fmt="p1">—</span>%</span></div>
+      <div class="bs-chart" data-draw="ch-roe" data-source="ratios"></div>
+      <div class="bs-legend"><span><i class="bs-sw c1 line"></i>GAAP 净利润 ÷ 期末股东权益</span><span><i class="bs-sw c2 line"></i>调整后</span></div>
+      <p class="bs-note">巴菲特标准：长期 ROE ≥ 15% 且不靠高杠杆。用期末而非平均权益。{{NOTE_ROE}}</p>
+    </div>
+    <div class="bs-card" id="chart-de">
+      <div class="bs-head"><h3>负债权益比 (Debt/Equity)</h3><span class="bs-big bs-serif"><span data-draw="val" data-source="ratios" data-field="de" data-where="period={{LP}}" data-fmt="x2">—</span>×</span></div>
+      <div class="bs-chart" data-draw="ch-de" data-source="ratios"></div>
+      <p class="bs-note">（短期 + 长期有息债务）÷ 股东权益，虚线为 1.0×。{{NOTE_DE}}</p>
+    </div>
+    <div class="bs-card" id="chart-cr">
+      <div class="bs-head"><h3>流动比率</h3><span class="bs-big bs-serif"><span data-draw="val" data-source="ratios" data-field="current_ratio" data-where="period={{LP}}" data-fmt="x2">—</span>×</span></div>
+      <div class="bs-chart" data-draw="ch-cr" data-source="ratios"></div>
+      <div class="bs-legend"><span><i class="bs-sw c1 line"></i>流动资产 ÷ 流动负债</span><span><i class="bs-sw c2 line"></i>剔除递延收入后</span></div>
+      <p class="bs-note">{{NOTE_CR}}</p>
+    </div>
+    <div class="bs-card" id="chart-ic">
+      <div class="bs-head"><h3>利息保障倍数</h3><span class="bs-big bs-serif"><span data-draw="val" data-source="ratios" data-field="interest_cov" data-where="period={{LP}}" data-fmt="x2">—</span>×</span></div>
+      <div class="bs-chart" data-draw="ch-ic" data-source="ratios"></div>
+      <p class="bs-note">营业利润 (EBIT) ÷ 利息费用，虚线为 3.0×（常见安全线）。{{NOTE_IC}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="bs-section" id="price">
+  <h2 class="bs-serif">股价走势</h2>
+  <div class="bs-card" id="chart-price">
+    <div class="bs-head"><h3>周收盘价（美元）</h3><span class="bs-note"><span data-draw="val" data-source="price_stats" data-field="first_date" data-row="0">—</span> 至 <span data-draw="val" data-source="price_stats" data-field="last_date" data-row="0">—</span> · 区间涨跌 <span data-draw="val" data-source="price_stats" data-field="chg_pct" data-row="0" data-fmt="sp1">—</span>% · 最高 $<span data-draw="val" data-source="price_stats" data-field="high" data-row="0" data-fmt="usd">—</span> · 最低 $<span data-draw="val" data-source="price_stats" data-field="low" data-row="0" data-fmt="usd">—</span></span></div>
+    <div class="bs-chart" data-draw="ch-price" data-source="prices dcf analyst_summary" style="min-height:260px"></div>
+    <div class="bs-legend"><span><i class="bs-sw c1 line"></i>周收盘价</span><span><i class="bs-sw c2 line"></i>当前 DCF 基准估值</span><span><i class="bs-sw c3 line"></i>当前投行目标价均值</span></div>
+    <p class="bs-note">每周最后一个交易日的收盘价，已按拆股调整、未按分红复权，与现价、目标价、DCF 每股价值同一口径。两条虚线是今天的估值，不是历史上的合理价。来源：雅虎财经 (Yahoo Finance) 日线。{{NOTE_PRICE}}</p>
+  </div>
+</section>
+
+<section class="bs-section" id="pe">
+  <h2 class="bs-serif">PE 市盈率</h2>
+  {{PE_GAP_HTML}}
+  <div class="bs-card" id="chart-pe" style="margin-bottom:var(--cds-gap-md)">
+    <div class="bs-head"><h3>历年 PE（财年末市值 ÷ 当年 GAAP 净利润）</h3></div>
+    <div class="bs-chart" data-draw="ch-pe" data-source="ratios"></div>
+    <p class="bs-note">市值与净利润同为全公司口径，不受拆股影响；净利润为负的年份不计 PE。</p>
+  </div>
+  <div class="bs-grid3">
+    <div class="bs-card bs-kpi"><div class="k">GAAP PE（{{LP_SHORT}}）</div><div class="v bs-serif"><span data-draw="val" data-source="valuation" data-field="pe_gaap" data-row="0" data-fmt="p1">—</span>×</div><div class="s">市值 ÷ {{LP_SHORT}} GAAP 净利润</div></div>
+    <div class="bs-card bs-kpi"><div class="k">调整后 PE（{{LP_SHORT}}）</div><div class="v bs-serif"><span data-draw="val" data-source="valuation" data-field="pe_adj" data-row="0" data-fmt="p1">—</span>×</div><div class="s">市值 ÷ {{LP_SHORT}} 调整后净利润（公司口径）</div></div>
+    <div class="bs-card bs-kpi"><div class="k">远期 PE（{{FWD_LABEL}}）</div><div class="v bs-serif"><span data-draw="val" data-source="valuation" data-field="pe_fwd" data-row="0" data-fmt="p1">—</span>×</div><div class="s">股价 ÷ 一致预期调整后 EPS $<span data-draw="val" data-source="market" data-field="value" data-where="key=eps_fwd" data-fmt="usd">—</span></div></div>
+    <div class="bs-card bs-kpi"><div class="k">市净率 PB</div><div class="v bs-serif"><span data-draw="val" data-source="valuation" data-field="pb" data-row="0" data-fmt="p1">—</span>×</div><div class="s">市值 ÷ 最新期末股东权益</div></div>
+  </div>
+</section>
+
+<section class="bs-section" id="analysts">
+  <h2 class="bs-serif">投行目标价</h2>
+  <div class="bs-grid2">
+    <div class="bs-card">
+      <div class="bs-head"><h3>各机构最新目标价</h3><span class="bs-note">中位数 $<span data-draw="val" data-source="analyst_summary" data-field="median" data-row="0" data-fmt="usd">—</span> · 买入 <span data-draw="val" data-source="analyst_summary" data-field="n_buy" data-row="0" data-fmt="int">—</span> / 持有 <span data-draw="val" data-source="analyst_summary" data-field="n_hold" data-row="0" data-fmt="int">—</span> / 卖出 <span data-draw="val" data-source="analyst_summary" data-field="n_sell" data-row="0" data-fmt="int">—</span></span></div>
+      <div class="bs-chart" data-draw="ch-analysts" data-source="analysts market analyst_summary" style="min-height:320px"></div>
+      <div class="bs-legend"><span><i class="bs-sw c2"></i>买入</span><span><i class="bs-sw c3"></i>持有</span><span><i class="bs-sw c4"></i>卖出</span><span><i class="bs-sw" style="background:var(--bs-c5)"></i>评级未披露</span><span><i class="bs-sw c1 line"></i>现价</span></div>
+    </div>
+    <div class="bs-card">
+      <h3>明细</h3>
+      <div class="bs-wrap">
+        <table data-source="analysts" data-row-key="firm">
+          <thead><tr><th data-field="firm">机构</th><th data-field="rating">评级</th><th data-field="rating_raw">原文</th><th data-field="target">目标价 $</th><th data-field="date">日期</th></tr></thead>
+          <tbody data-draw="tb-analysts"></tbody>
+        </table>
+      </div>
+      <p class="bs-note">每家取最新一次评级。{{NOTE_ANALYSTS}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="bs-section" id="dcf">
+  <h2 class="bs-serif">DCF 合理估值：5 年自由现金流 + 退出倍数（本看板自算）</h2>
+  <div class="bs-gap">⚠️ 以下假设均为本看板作者估计，非公司或投行数据。<b>公式：每股价值 =［Σ 第 1–5 年股东自由现金流 ÷ (1 + 股权成本)^t ＋ 第 5 年自由现金流 × 退出倍数 (P/FCF) ÷ (1 + 股权成本)^5］÷ 股数。</b>
+  <br>• 起点营收：{{DCF_BASE_NOTE}}；预测期 {{DCF_YEARS}}。
+  <br>• 股东自由现金流 (FCFE) =（营收 ×（调整后营业利润率 − 经常性重组成本）− 利息）×（1 − 税率）− 资本开支；利息 = 净债务 × 债务成本，净债务按不变处理（净现金公司利息为负，即利息收入）。
+  <br>• {{DCF_DEBT_NOTE}}</div>
+  <div class="bs-grid2">
+    <div class="bs-card" id="dcf-range">
+      <h3>估值区间对比（美元/股）</h3>
+      <div class="bs-chart" data-draw="ch-range" data-source="dcf analyst_summary market" style="min-height:250px"></div>
+      <p class="bs-note">反向 DCF：维持基准情景的利润率、股权成本与退出倍数，要支撑现价，未来 5 年营收需年均增长 <b><span data-draw="val" data-source="implied" data-field="implied_growth" data-row="0" data-fmt="p1">—</span>%</b>；若维持基准增速，则退出倍数需达 <b><span data-draw="val" data-source="implied" data-field="implied_multiple" data-row="0" data-fmt="p1">—</span>×</b>。</p>
+    </div>
+    <div class="bs-card">
+      <h3>三情景</h3>
+      <div class="bs-wrap">
+        <table data-source="dcf" data-row-key="scenario">
+          <thead><tr><th data-field="label">情景</th><th data-field="growth">年增长 %</th><th data-field="adj_margin">调整后利润率 %</th><th data-field="ke">股权成本 %</th><th data-field="exit_multiple">退出倍数 ×</th><th data-field="fcf5">第 5 年 FCF</th><th data-field="tv_share">终值占比 %</th><th data-field="per_share">每股 $</th><th data-field="upside">较现价 %</th></tr></thead>
+          <tbody data-draw="tb-dcf"></tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:var(--cds-gap-md)">基准情景敏感性：每股价值（美元）</h3>
+      <div class="bs-wrap">
+        <table data-source="dcf_grid" data-row-key="multiple">
+          <thead><tr><th data-field="multiple">退出倍数 ＼ 股权成本</th><th data-field="ke_9">9%</th><th data-field="ke_10">10%</th><th data-field="ke_11">11%</th><th data-field="ke_12">12%</th></tr></thead>
+          <tbody data-draw="tb-grid"></tbody>
+        </table>
+      </div>
+      <p class="bs-note">净债务 <span data-draw="val" data-source="dcf" data-field="net_debt_pf" data-where="scenario=base" data-fmt="mn">—</span> 百万美元，年利息约 <span data-draw="val" data-source="dcf" data-field="interest" data-where="scenario=base" data-fmt="mn">—</span> 百万美元。</p>
+    </div>
+  </div>
+  <div class="bs-card" style="margin-top:var(--cds-gap-md)" id="dcf-years">
+    <h3>未来 5 年股东自由现金流估算（百万美元）</h3>
+    <div class="bs-chart" data-draw="ch-years" data-source="dcf_years"></div>
+    <div class="bs-legend"><span><i class="bs-sw c3"></i>保守</span><span><i class="bs-sw c1"></i>基准</span><span><i class="bs-sw c2"></i>乐观</span></div>
+    <div class="bs-wrap" style="margin-top:var(--cds-gap-sm)">
+      <table data-source="dcf_years" data-row-key="year">
+        <thead><tr><th data-field="year">年份</th><th data-field="rev_base">基准营收</th><th data-field="fcf_bear">保守 FCF</th><th data-field="fcf_base">基准 FCF</th><th data-field="fcf_bull">乐观 FCF</th><th data-field="pv_base">基准 FCF 现值</th></tr></thead>
+        <tbody data-draw="tb-years"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="bs-section" id="buffett">
+  <h2 class="bs-serif">巴菲特视角速评</h2>
+  <div class="bs-grid2">
+    <div class="bs-card"><h3>🏆 加分项</h3><ul>
+{{BUFFETT_PROS}}
+    </ul></div>
+    <div class="bs-card"><h3>⚠️ 扣分项</h3><ul>
+{{BUFFETT_CONS}}
+    </ul></div>
+  </div>
+</section>
+
+<section class="bs-section" id="tables">
+  <h2 class="bs-serif">原始数据</h2>
+  <div class="bs-card">
+    <div class="bs-wrap">
+      <table data-source="fin" data-row-key="period">
+        <thead><tr><th data-field="label">期间</th><th data-field="revenue">营收</th><th data-field="gross_profit">毛利</th><th data-field="operating_income">营业利润</th><th data-field="interest_expense">利息费用</th><th data-field="net_income">净利润</th><th data-field="adj_net_income">调整后净利润</th><th data-field="ocf">经营现金流</th><th data-field="capex">资本开支</th><th data-field="acquisitions">并购支出</th><th data-field="current_assets">流动资产</th><th data-field="current_liabilities">流动负债</th><th data-field="debt_current">短期债务</th><th data-field="debt_noncurrent">长期债务</th><th data-field="equity">股东权益</th><th data-field="cash">现金</th></tr></thead>
+        <tbody data-draw="tb-fin"></tbody>
+      </table>
+    </div>
+    <div class="bs-wrap" style="margin-top:var(--cds-gap-md)">
+      <table data-source="ratios" data-row-key="period">
+        <thead><tr><th data-field="label">期间</th><th data-field="gross_margin">毛利率 %</th><th data-field="op_margin">营业利润率 %</th><th data-field="net_margin">净利率 %</th><th data-field="adj_net_margin">调整后净利率 %</th><th data-field="roe">ROE %</th><th data-field="de">D/E ×</th><th data-field="current_ratio">流动比率 ×</th><th data-field="interest_cov">利息保障 ×</th><th data-field="pe">PE ×</th><th data-field="fcf">自由现金流</th></tr></thead>
+        <tbody data-draw="tb-ratios"></tbody>
+      </table>
+    </div>
+  </div>
+  <details>
+    <summary>口径说明与一手来源</summary>
+    <ul>
+{{SOURCES_HTML}}
+    </ul>
+  </details>
+</section>
+
+<p class="bs-disc">免责声明 (Disclaimer)：本看板仅供研究与教育用途，不构成任何投资建议或证券买卖邀约。数据来自公开披露与第三方汇总，可能存在延迟或误差；DCF 假设为作者主观估计。投资有风险，决策前请自行核实并咨询持牌顾问。本工具为独立开源项目，与沃伦·巴菲特 (Warren Buffett) 及伯克希尔·哈撒韦 (Berkshire Hathaway) 无任何关联，亦未获其认可或背书。{{BYLINE}}</p>
+</div>
+
+<script>
+window.BS = (function () {
+  const num = (v) => (v === null || v === undefined || v === '' ? null : (isFinite(+v) ? +v : null));
+  const F = {
+    mn: d3.format(',.1f'), p1: d3.format(',.1f'), x2: d3.format('.2f'), usd: d3.format(',.2f'), int: d3.format(',d'),
+    sp1: (v) => (v > 0 ? '+' : '') + d3.format(',.1f')(v)
+  };
+  function fmt(v, kind) { const n = num(v); if (n === null) return v == null || v === '' ? '—' : String(v); return (F[kind] || F.p1)(n); }
+  function rowsOf(id) { const d = dash.data(id); return d.status === 'ok' ? (Array.isArray(d.data) ? d.data : (d.data ? [d.data] : [])) : null; }
+  function failed(el, id) { const s = dash.data(id).status; el.replaceChildren(); const p = document.createElement('p'); p.className = 'bs-note'; p.textContent = s === 'loading' ? '加载中…' : (s === 'error' || s === 'missing' ? '加载失败' : '—'); el.appendChild(p); }
+
+  function chart(el, rows, series, o) {
+    el.replaceChildren();
+    const W = Math.max(240, el.clientWidth || 300), H = o.height || 200;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria || '');
+    const tip = d3.select(el).append('div').attr('class', 'bs-tip').style('opacity', 0);
+    const labels = rows.map((r) => r.label);
+    const vals = [];
+    rows.forEach((r) => series.forEach((s) => { const v = num(r[s.field]); if (v !== null) vals.push(v); }));
+    let lo = Math.min(0, d3.min(vals) ?? 0), hi = Math.max(0, d3.max(vals) ?? 1);
+    if (o.ref != null) hi = Math.max(hi, o.ref * 1.1);
+    const y = d3.scaleLinear().domain([lo, hi * 1.08]).nice();
+    const ticks = y.ticks(4), tf = o.tick || d3.format(',~f');
+    const probe = svg.append('g').attr('class', 'bs-axis');
+    let mw = 0; ticks.forEach((t) => { mw = Math.max(mw, probe.append('text').text(tf(t)).node().getComputedTextLength()); });
+    probe.remove();
+    const m = { t: 16, r: 6, b: 22, l: Math.ceil(mw) + 10 };
+    y.range([H - m.b, m.t]);
+    const x0 = d3.scaleBand().domain(labels).range([m.l, W - m.r]).padding(0.25);
+    const g = svg.append('g');
+    g.append('g').attr('class', 'bs-grid').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d));
+    g.append('g').attr('class', 'bs-axis').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (d) => y(d)).attr('dy', '0.32em').attr('text-anchor', 'end').text(tf);
+    g.append('g').attr('class', 'bs-axis').selectAll('text').data(labels).join('text').attr('x', (d) => x0(d) + x0.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((d) => (W < 340 ? String(d).replace('TTM 至 ', '') : d));
+    g.append('line').attr('class', 'bs-zero').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
+    if (o.ref != null) {
+      g.append('line').attr('class', 'bs-ref').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(o.ref)).attr('y2', y(o.ref));
+      g.append('text').attr('class', 'bs-reflabel').attr('x', W - m.r).attr('y', y(o.ref) - 4).attr('text-anchor', 'end').text(o.refLabel || '');
+    }
+    const show = (ev, r, s) => {
+      tip.style('opacity', 1).text(`${r.label} · ${s.label}：${fmt(r[s.field], o.fmt)}${o.unit || ''}`);
+      const [px, py] = d3.pointer(ev, el);
+      tip.style('left', Math.max(0, Math.min(px + 10, el.clientWidth - 190)) + 'px').style('top', Math.max(0, py - 36) + 'px');
+    };
+    const hide = () => tip.style('opacity', 0);
+    const cx = (r) => x0(r.label) + x0.bandwidth() / 2;
+    if (o.type === 'line') {
+      series.forEach((s, i) => {
+        const pts = rows.filter((r) => num(r[s.field]) !== null);
+        g.append('path').attr('fill', 'none').style('stroke', s.color).attr('stroke-width', 2).attr('d', d3.line().x(cx).y((r) => y(num(r[s.field])))(pts));
+        g.append('g').selectAll('circle').data(pts).join('circle').attr('cx', cx).attr('cy', (r) => y(num(r[s.field]))).attr('r', 4).style('fill', s.color)
+          .on('mousemove', (ev, r) => show(ev, r, s)).on('mouseleave', hide);
+        if (i === 0) g.append('g').selectAll('text').data(pts).join('text').attr('class', 'bs-vlabel').attr('x', cx).attr('y', (r) => y(num(r[s.field])) - 9).attr('text-anchor', 'middle').text((r) => fmt(r[s.field], o.fmt));
+      });
+    } else {
+      const x1 = d3.scaleBand().domain(series.map((s) => s.field)).range([0, x0.bandwidth()]).padding(0.08);
+      series.forEach((s) => {
+        const pts = rows.filter((r) => num(r[s.field]) !== null);
+        g.append('g').selectAll('rect').data(pts).join('rect').attr('x', (r) => x0(r.label) + x1(s.field)).attr('width', x1.bandwidth())
+          .attr('y', (r) => y(Math.max(0, num(r[s.field])))).attr('height', (r) => Math.max(1, Math.abs(y(num(r[s.field])) - y(0)))).style('fill', s.color)
+          .on('mousemove', (ev, r) => show(ev, r, s)).on('mouseleave', hide);
+        if (series.length <= 2 && W / (rows.length * series.length) > 34)
+          g.append('g').selectAll('text').data(pts).join('text').attr('class', 'bs-vlabel').attr('x', (r) => x0(r.label) + x1(s.field) + x1.bandwidth() / 2)
+            .attr('y', (r) => (num(r[s.field]) >= 0 ? y(num(r[s.field])) - 4 : y(num(r[s.field])) + 12)).attr('text-anchor', 'middle').text((r) => fmt(r[s.field], o.fmt));
+      });
+    }
+  }
+  function table(tbody, rows, cols, key) {
+    tbody.replaceChildren();
+    rows.forEach((r) => {
+      const tr = document.createElement('tr');
+      if (key) tr.dataset.key = encodeURIComponent(String(r[key]));
+      cols.forEach(([f, k]) => { const td = document.createElement('td'); td.textContent = k ? fmt(r[f], k) : (r[f] ?? '—'); tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+  }
+  return { num, fmt, rowsOf, failed, chart, table };
+})();
+</script>
+
+<script>
+const N = (v) => (v === null || v === undefined || v === '' ? null : +v);
+dash.calc('ratios', {
+  title: '历年财务比率',
+  description: '由财报科目计算的毛利率、净利率、ROE、负债权益比、流动比率、利息保障倍数与自由现金流。',
+  inputs: ['fin'],
+  fn: (fin) => {
+    const r1 = (x) => (x === null || x === undefined || !isFinite(x) ? null : Math.round(x * 10) / 10);
+    const r2 = (x) => (x === null || x === undefined || !isFinite(x) ? null : Math.round(x * 100) / 100);
+    const n = (v) => (v === null || v === undefined || v === '' ? null : +v);
+    const div = (a, b) => (a === null || b === null || b === 0 ? null : a / b);
+    const sub = (a, b) => (a === null || b === null ? null : a - b);
+    const pct = (x) => (x === null ? null : x * 100);
+    return fin.map((f, i) => {
+      const rev = n(f.revenue), eq = n(f.equity);
+      const debt = n(f.debt_current) === null && n(f.debt_noncurrent) === null ? null : (n(f.debt_current) || 0) + (n(f.debt_noncurrent) || 0);
+      const prev = i > 0 && f.period.startsWith('FY') && fin[i - 1].period.startsWith('FY') ? fin[i - 1] : null;
+      const fcf = sub(n(f.ocf), n(f.capex) === null ? 0 : n(f.capex));
+      return {
+        period: f.period, label: f.label,
+        gross_margin: r1(pct(div(n(f.gross_profit), rev))),
+        op_margin: r1(pct(div(n(f.operating_income), rev))),
+        net_margin: r1(pct(div(n(f.net_income), rev))),
+        adj_net_margin: r1(pct(div(n(f.adj_net_income), rev))),
+        roe: r1(pct(div(n(f.net_income), eq))),
+        adj_roe: r1(pct(div(n(f.adj_net_income), eq))),
+        de: r2(div(debt, eq)),
+        current_ratio: r2(div(n(f.current_assets), n(f.current_liabilities))),
+        current_ratio_ex_dr: n(f.deferred_revenue_current) === null ? null : r2(div(n(f.current_assets), sub(n(f.current_liabilities), n(f.deferred_revenue_current)))),
+        interest_cov: r2(div(n(f.operating_income), n(f.interest_expense))),
+        fcf: r1(fcf),
+        pe: n(f.mcap) !== null && n(f.net_income) > 0 ? r1(n(f.mcap) / n(f.net_income)) : null,
+        acq_to_fcf: n(f.acquisitions) ? r1(div(n(f.acquisitions), fcf)) : null,
+        rev_growth: prev ? r1(pct(div(rev, n(prev.revenue)) - 1)) : null
+      };
+    });
+  }
+});
+
+dash.calc('valuation', {
+  title: '当前估值倍数',
+  description: '以最新股价与流通股数计算的市值、GAAP/调整后/远期 PE 与市净率；利润与权益取财报最新一期。',
+  inputs: ['market', 'fin'],
+  fn: (market, fin) => {
+    const m = Object.fromEntries(market.map((r) => [r.key, +r.value]));
+    const t = fin[fin.length - 1];
+    const mcap = m.price * m.shares;
+    const r1 = (x) => Math.round(x * 10) / 10;
+    return [{
+      mcap_bn: r1(mcap / 1000),
+      pe_gaap: +t.net_income > 0 ? r1(mcap / +t.net_income) : null,
+      pe_adj: +t.adj_net_income > 0 ? r1(mcap / +t.adj_net_income) : null,
+      pe_fwd: m.eps_fwd ? r1(m.price / m.eps_fwd) : null,
+      pb: r1(mcap / +t.equity)
+    }];
+  }
+});
+
+dash.calc('price_stats', {
+  title: '股价区间统计',
+  description: '周收盘价序列的起止日期、区间涨跌幅、最高与最低收盘价。',
+  inputs: ['prices'],
+  fn: (prices) => {
+    const c = prices.map((r) => +r.close);
+    const first = prices[0], last = prices[prices.length - 1];
+    return [{
+      first_date: first.date, last_date: last.date, first_close: +first.close, last_close: +last.close,
+      chg_pct: Math.round((last.close / first.close - 1) * 1000) / 10,
+      high: Math.max(...c), low: Math.min(...c)
+    }];
+  }
+});
+
+dash.calc('analyst_summary', {
+  title: '投行目标价汇总',
+  description: '各机构最新目标价的平均、中位、最高、最低及相对现价空间。',
+  inputs: ['analysts', 'market'],
+  fn: (analysts, market) => {
+    const px = +market.find((r) => r.key === 'price').value;
+    const t = analysts.map((a) => +a.target);
+    const mean = d3.mean(t);
+    return [{
+      count: t.length, mean: Math.round(mean * 100) / 100, median: d3.median(t), min: d3.min(t), max: d3.max(t),
+      upside_mean: Math.round((mean / px - 1) * 1000) / 10,
+      n_buy: analysts.filter((a) => a.rating === '买入').length,
+      n_hold: analysts.filter((a) => a.rating === '持有').length,
+      n_sell: analysts.filter((a) => a.rating === '卖出').length
+    }];
+  }
+});
+
+dash.calc('dcf', {
+  title: 'DCF 三情景估值（退出倍数法）',
+  description: '5 年股东自由现金流按股权成本折现，加第 5 年自由现金流 × 退出倍数的折现终值，除以股数；假设为作者估计。',
+  inputs: ['dcf_inputs', 'market'],
+  fn: (dcfInputs, market) => {
+    const m = Object.fromEntries(market.map((r) => [r.key, +r.value]));
+    const netDebt = m.net_debt;
+    return dcfInputs.map((s) => {
+      const g = s.growth / 100, ke = s.ke / 100, interest = netDebt * s.cost_of_debt / 100;
+      const rev0 = m.rev_base;
+      let pv = 0, fcf = 0;
+      for (let t = 1; t <= 5; t++) {
+        const rev = rev0 * Math.pow(1 + g, t);
+        fcf = (rev * (s.adj_margin - s.recurring_cost) / 100 - interest) * (1 - s.tax / 100) - rev * s.capex_pct / 100;
+        pv += fcf / Math.pow(1 + ke, t);
+      }
+      const pvTv = fcf * s.exit_multiple / Math.pow(1 + ke, 5);
+      const ps = (pv + pvTv) / m.shares;
+      return {
+        scenario: s.scenario, label: s.label, growth: +s.growth, adj_margin: +s.adj_margin, ke: +s.ke, exit_multiple: +s.exit_multiple,
+        fcf5: Math.round(fcf * 10) / 10, tv_share: Math.round(pvTv / (pv + pvTv) * 1000) / 10,
+        net_debt_pf: Math.round(netDebt * 10) / 10, interest: Math.round(interest * 10) / 10,
+        per_share: Math.round(ps * 100) / 100,
+        upside: Math.round((ps / m.price - 1) * 1000) / 10,
+        price_to_value: Math.round(m.price / ps * 100) / 100
+      };
+    });
+  }
+});
+
+dash.calc('dcf_years', {
+  title: '未来 5 年股东自由现金流估算',
+  description: '三情景下未来 5 年的股东自由现金流，以及基准情景营收与 FCF 现值。',
+  inputs: ['dcf_inputs', 'market'],
+  fn: (dcfInputs, market) => {
+    const m = Object.fromEntries(market.map((r) => [r.key, +r.value]));
+    const netDebt = m.net_debt;
+    const sc = Object.fromEntries(dcfInputs.map((s) => [s.scenario, s]));
+    const r1 = (x) => Math.round(x * 10) / 10;
+    const f = (s, t) => {
+      const rev = m.rev_base * Math.pow(1 + s.growth / 100, t);
+      return { rev, fcf: (rev * (s.adj_margin - s.recurring_cost) / 100 - netDebt * s.cost_of_debt / 100) * (1 - s.tax / 100) - rev * s.capex_pct / 100 };
+    };
+    return [1, 2, 3, 4, 5].map((t) => {
+      const b = f(sc.base, t);
+      return { year: String(m.base_year + t), label: String(m.base_year + t), rev_base: r1(b.rev), fcf_bear: r1(f(sc.bear, t).fcf), fcf_base: r1(b.fcf), fcf_bull: r1(f(sc.bull, t).fcf), pv_base: r1(b.fcf / Math.pow(1 + sc.base.ke / 100, t)) };
+    });
+  }
+});
+
+dash.calc('dcf_grid', {
+  title: 'DCF 敏感性（基准情景）',
+  description: '基准情景下，退出倍数 12×–24× 与股权成本 9%–12% 组合的每股价值（美元）。',
+  inputs: ['dcf_inputs', 'market'],
+  fn: (dcfInputs, market) => {
+    const m = Object.fromEntries(market.map((r) => [r.key, +r.value]));
+    const b = dcfInputs.find((s) => s.scenario === 'base');
+    const interest = (m.net_debt) * b.cost_of_debt / 100;
+    const val = (mult, ke) => {
+      let pv = 0, fcf = 0;
+      for (let t = 1; t <= 5; t++) {
+        const rev = m.rev_base * Math.pow(1 + b.growth / 100, t);
+        fcf = (rev * (b.adj_margin - b.recurring_cost) / 100 - interest) * (1 - b.tax / 100) - rev * b.capex_pct / 100;
+        pv += fcf / Math.pow(1 + ke, t);
+      }
+      return Math.round((pv + fcf * mult / Math.pow(1 + ke, 5)) / m.shares * 10) / 10;
+    };
+    return [12, 15, 18, 21, 24].map((x) => ({ multiple: x, ke_9: val(x, 0.09), ke_10: val(x, 0.10), ke_11: val(x, 0.11), ke_12: val(x, 0.12) }));
+  }
+});
+
+dash.calc('implied', {
+  title: '反向 DCF：现价隐含的增速与倍数',
+  description: '其余假设取基准情景，分别求使每股价值等于现价的 5 年营收年均增速，以及退出倍数（二分法）。',
+  inputs: ['dcf_inputs', 'market'],
+  fn: (dcfInputs, market) => {
+    const m = Object.fromEntries(market.map((r) => [r.key, +r.value]));
+    const b = dcfInputs.find((s) => s.scenario === 'base');
+    const ke = b.ke / 100, interest = (m.net_debt) * b.cost_of_debt / 100;
+    const ps = (g, mult) => {
+      let pv = 0, fcf = 0;
+      for (let t = 1; t <= 5; t++) {
+        const rev = m.rev_base * Math.pow(1 + g, t);
+        fcf = (rev * (b.adj_margin - b.recurring_cost) / 100 - interest) * (1 - b.tax / 100) - rev * b.capex_pct / 100;
+        pv += fcf / Math.pow(1 + ke, t);
+      }
+      return (pv + fcf * mult / Math.pow(1 + ke, 5)) / m.shares;
+    };
+    const solve = (f, lo, hi) => { for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (f(mid) < m.price) lo = mid; else hi = mid; } return lo; };
+    return [{
+      implied_growth: Math.round(solve((g) => ps(g, +b.exit_multiple), -0.2, 1) * 1000) / 10,
+      implied_multiple: Math.round(solve((x) => ps(b.growth / 100, x), 1, 200) * 10) / 10
+    }];
+  }
+});
+</script>
+
+<script>
+dash.draw('val', (el) => {
+  const id = el.dataset.source, f = el.dataset.field;
+  const rows = BS.rowsOf(id);
+  if (!rows) { el.textContent = '—'; return; }
+  let row;
+  if (el.dataset.where) { const [k, v] = el.dataset.where.split('='); row = rows.find((r) => String(r[k]) === decodeURIComponent(v)); }
+  else row = rows[+(el.dataset.row || 0)];
+  el.textContent = row ? BS.fmt(row[f], el.dataset.fmt) : '—';
+});
+
+const C = (i) => `var(--bs-c${i})`;
+const pct = (d) => d3.format('~f')(d) + '%';
+const bar = (name, src, series, o) => dash.draw(name, (el) => {
+  const rows = BS.rowsOf(src);
+  if (!rows || !rows.length) { BS.failed(el, src); return; }
+  BS.chart(el, rows, series, o);
+});
+
+bar('ch-revenue', 'fin', [{ field: 'revenue', label: '营收', color: C(1) }], { fmt: 'mn', aria: '营收柱状图：2023、2024、2025 与 TTM', unit: ' 百万美元' });
+bar('ch-ni', 'fin', [{ field: 'net_income', label: 'GAAP 净利润', color: C(1) }, { field: 'adj_net_income', label: '调整后净利润', color: C(2) }], { fmt: 'mn', aria: 'GAAP 与调整后净利润柱状图', unit: ' 百万美元' });
+bar('ch-gm', 'ratios', [{ field: 'gross_margin', label: '毛利率', color: C(1) }], { type: 'line', fmt: 'p1', tick: pct, unit: '%', aria: '毛利率折线图' });
+bar('ch-nm', 'ratios', [{ field: 'net_margin', label: 'GAAP 净利率', color: C(1) }, { field: 'adj_net_margin', label: '调整后净利率', color: C(2) }], { type: 'line', fmt: 'p1', tick: pct, unit: '%', aria: '净利润率折线图' });
+bar('ch-roe', 'ratios', [{ field: 'roe', label: 'ROE', color: C(1) }, { field: 'adj_roe', label: '调整后 ROE', color: C(2) }], { type: 'line', fmt: 'p1', tick: pct, unit: '%', ref: 15, refLabel: '15%', aria: 'ROE 折线图' });
+bar('ch-de', 'ratios', [{ field: 'de', label: 'D/E', color: C(1) }], { type: 'line', fmt: 'x2', tick: (d) => d + '×', unit: '×', ref: 1, refLabel: '1.0×', aria: '负债权益比折线图' });
+bar('ch-cr', 'ratios', [{ field: 'current_ratio', label: '流动比率', color: C(1) }, { field: 'current_ratio_ex_dr', label: '剔除递延收入', color: C(2) }], { type: 'line', fmt: 'x2', tick: (d) => d + '×', unit: '×', ref: 1, refLabel: '1.0×', aria: '流动比率折线图' });
+dash.draw('ch-pe', (el) => {
+  const rows = BS.rowsOf('ratios');
+  if (!rows) { BS.failed(el, 'ratios'); return; }
+  if (!rows.some((r) => r.pe !== null && r.pe !== undefined)) {
+    el.replaceChildren(); const p = document.createElement('p'); p.className = 'bs-note'; p.textContent = '没有可用的财年末市值（上市时间不足或未提供），无法计算历年 PE。'; el.appendChild(p); return;
+  }
+  BS.chart(el, rows, [{ field: 'pe', label: 'PE', color: C(1) }], { type: 'line', fmt: 'p1', tick: (d) => d + '×', unit: '×', aria: '历年 PE 折线图' });
+});
+bar('ch-ic', 'ratios', [{ field: 'interest_cov', label: '利息保障倍数', color: C(1) }], { type: 'line', fmt: 'x2', tick: (d) => d + '×', unit: '×', ref: 3, refLabel: '3.0×', aria: '利息保障倍数折线图' });
+
+dash.draw('ch-price', (el) => {
+  const p = BS.rowsOf('prices');
+  if (!p || !p.length) { BS.failed(el, 'prices'); return; }
+  const parse = d3.timeParse('%Y-%m-%d');
+  const pts = p.map((r) => ({ t: parse(String(r.date)), v: +r.close, date: String(r.date) })).filter((r) => r.t && isFinite(r.v));
+  if (!pts.length) { BS.failed(el, 'prices'); return; }
+  el.replaceChildren();
+  const d = BS.rowsOf('dcf'), sm = BS.rowsOf('analyst_summary');
+  const base = d && d.find((r) => r.scenario === 'base');
+  const refs = [];
+  if (base && isFinite(+base.per_share)) refs.push({ v: +base.per_share, label: 'DCF 基准', color: C(2) });
+  if (sm && sm[0] && isFinite(+sm[0].mean)) refs.push({ v: +sm[0].mean, label: '目标价均值', color: C(3) });
+  const W = Math.max(280, el.clientWidth || 300), H = 260;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '周收盘价折线图，含当前 DCF 基准估值与投行目标价均值参考线');
+  const tip = d3.select(el).append('div').attr('class', 'bs-tip').style('opacity', 0);
+  const vals = pts.map((r) => r.v).concat(refs.map((r) => r.v));
+  const y = d3.scaleLinear().domain([d3.min(vals) * 0.92, d3.max(vals) * 1.06]).nice();
+  const ticks = y.ticks(4), tf = (t) => '$' + d3.format(',~f')(t);
+  const probe = svg.append('g').attr('class', 'bs-axis');
+  let mw = 0; ticks.forEach((t) => { mw = Math.max(mw, probe.append('text').text(tf(t)).node().getComputedTextLength()); });
+  probe.remove();
+  const m = { t: 16, r: 6, b: 22, l: Math.ceil(mw) + 10 };
+  y.range([H - m.b, m.t]);
+  const x = d3.scaleTime().domain(d3.extent(pts, (r) => r.t)).range([m.l, W - m.r]);
+  const days = (x.domain()[1] - x.domain()[0]) / 864e5;
+  const xt = days > 730 ? x.ticks(d3.timeYear) : x.ticks(W < 420 ? 4 : 6);
+  const xf = d3.timeFormat(days > 730 ? '%Y' : '%Y-%m');
+  const g = svg.append('g');
+  g.append('g').attr('class', 'bs-grid').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t));
+  g.append('g').attr('class', 'bs-axis').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(tf);
+  g.append('g').attr('class', 'bs-axis').selectAll('text').data(xt).join('text').attr('x', (t) => x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(xf);
+  // 参考线标签在右端线上方；两线相距不足 14px 时，较低那条的标签移到线下方，避免重叠
+  refs.sort((a, b) => b.v - a.v).forEach((r, i) => {
+    const yy = y(r.v), below = i > 0 && Math.abs(yy - y(refs[i - 1].v)) < 14;
+    g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yy).attr('y2', yy).style('stroke', r.color).attr('stroke-width', 1.5).attr('stroke-dasharray', '5 3');
+    g.append('text').attr('class', 'bs-reflabel').attr('x', W - m.r).attr('y', below ? yy + 13 : yy - 4).attr('text-anchor', 'end').style('paint-order', 'stroke').style('stroke', 'var(--color-panel)').attr('stroke-width', 3).text(`${r.label} $${d3.format('.2f')(r.v)}`);
+  });
+  g.append('path').attr('fill', 'none').style('stroke', C(1)).attr('stroke-width', 2).attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v))(pts));
+  const last = pts[pts.length - 1];
+  g.append('circle').attr('cx', x(last.t)).attr('cy', y(last.v)).attr('r', 3.5).style('fill', C(1));
+  const dot = g.append('circle').attr('r', 4).style('fill', C(1)).style('opacity', 0);
+  const bis = d3.bisector((r) => r.t).center;
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.r - m.l).attr('height', H - m.b - m.t).style('fill', 'transparent')
+    .on('mousemove', (ev) => {
+      const [sx] = d3.pointer(ev);
+      const r = pts[bis(pts, x.invert(sx))];
+      dot.attr('cx', x(r.t)).attr('cy', y(r.v)).style('opacity', 1);
+      tip.style('opacity', 1).text(`${r.date} · 收盘 $${d3.format(',.2f')(r.v)}`);
+      const [px, py] = d3.pointer(ev, el);
+      tip.style('left', Math.max(0, Math.min(px + 10, el.clientWidth - 190)) + 'px').style('top', Math.max(0, py - 36) + 'px');
+    })
+    .on('mouseleave', () => { tip.style('opacity', 0); dot.style('opacity', 0); });
+});
+
+bar('ch-years', 'dcf_years', [{ field: 'fcf_bear', label: '保守', color: C(3) }, { field: 'fcf_base', label: '基准', color: C(1) }, { field: 'fcf_bull', label: '乐观', color: C(2) }], { fmt: 'mn', unit: ' 百万美元', aria: '2027–2031 年三情景股东自由现金流柱状图' });
+
+dash.draw('ch-cf', (el) => {
+  const fin = BS.rowsOf('fin'), ra = BS.rowsOf('ratios');
+  if (!fin || !ra) { BS.failed(el, fin ? 'ratios' : 'fin'); return; }
+  const rows = fin.map((f) => ({ label: f.label, ocf: f.ocf, fcf: (ra.find((r) => r.period === f.period) || {}).fcf, acq: f.acquisitions }));
+  BS.chart(el, rows, [{ field: 'ocf', label: '经营现金流', color: C(1) }, { field: 'fcf', label: '自由现金流', color: C(2) }, { field: 'acq', label: '并购支出', color: C(3) }], { fmt: 'mn', unit: ' 百万美元', aria: '经营现金流、自由现金流与并购支出柱状图' });
+});
+
+dash.draw('ch-analysts', (el) => {
+  const a = BS.rowsOf('analysts'), mk = BS.rowsOf('market'), sm = BS.rowsOf('analyst_summary');
+  if (!a || !mk || !sm) { BS.failed(el, 'analysts'); return; }
+  el.replaceChildren();
+  const px = +mk.find((r) => r.key === 'price').value, mean = +sm[0].mean;
+  const rows = a.slice().sort((p, q) => q.target - p.target);
+  const W = Math.max(260, el.clientWidth || 300), rh = 26, H = rows.length * rh + 34;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '各投行目标价横向条形图，含现价参考线');
+  const tip = d3.select(el).append('div').attr('class', 'bs-tip').style('opacity', 0);
+  const probe = svg.append('g').attr('class', 'bs-axis'); let lw = 0;
+  rows.forEach((r) => { lw = Math.max(lw, probe.append('text').text(r.firm).node().getComputedTextLength()); }); probe.remove();
+  const l = Math.ceil(lw) + 10, rgt = 34;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.target) * 1.05]).range([l, W - rgt]);
+  const col = { '买入': C(2), '持有': C(3), '卖出': C(4), '未披露': C(5) };
+  const g = svg.append('g');
+  g.selectAll('text.f').data(rows).join('text').attr('class', 'bs-axis').attr('x', l - 6).attr('y', (r, i) => i * rh + 17).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', '11px').text((r) => r.firm);
+  g.selectAll('rect').data(rows).join('rect').attr('x', l).attr('y', (r, i) => i * rh + 6).attr('height', rh - 10).attr('width', (r) => x(+r.target) - l).style('fill', (r) => col[r.rating] || C(5))
+    .on('mousemove', (ev, r) => { tip.style('opacity', 1).text(`${r.firm} · ${r.rating}（${r.rating_raw}）· $${r.target} · ${r.date}`); const [mx, my] = d3.pointer(ev, el); tip.style('left', Math.max(0, Math.min(mx + 10, el.clientWidth - 240)) + 'px').style('top', Math.max(0, my - 36) + 'px'); })
+    .on('mouseleave', () => tip.style('opacity', 0));
+  g.selectAll('text.v').data(rows).join('text').attr('class', 'bs-vlabel').attr('x', (r) => x(+r.target) + 4).attr('y', (r, i) => i * rh + 17).text((r) => '$' + r.target);
+  const yb = rows.length * rh + 4;
+  g.append('line').attr('x1', x(px)).attr('x2', x(px)).attr('y1', 0).attr('y2', yb).style('stroke', C(1)).attr('stroke-width', 1.5);
+  g.append('text').attr('class', 'bs-reflabel').attr('x', x(px)).attr('y', yb + 14).attr('text-anchor', 'middle').text('现价 $' + px);
+  g.append('line').attr('class', 'bs-ref').attr('x1', x(mean)).attr('x2', x(mean)).attr('y1', 0).attr('y2', yb);
+  g.append('text').attr('class', 'bs-reflabel').attr('x', x(mean)).attr('y', yb + 28).attr('text-anchor', 'middle').text('均值 $' + d3.format('.1f')(mean));
+});
+
+dash.draw('ch-range', (el) => {
+  const d = BS.rowsOf('dcf'), sm = BS.rowsOf('analyst_summary'), mk = BS.rowsOf('market');
+  if (!d || !sm || !mk) { BS.failed(el, 'dcf'); return; }
+  el.replaceChildren();
+  const m = Object.fromEntries(mk.map((r) => [r.key, +r.value]));
+  const ps = Object.fromEntries(d.map((r) => [r.scenario, +r.per_share]));
+  const a = sm[0];
+  const rows = [
+    { label: 'DCF 估值', lo: ps.bear, mid: ps.base, hi: ps.bull, color: C(2), tags: ['保守', '基准', '乐观'] },
+    { label: '投行目标价', lo: +a.min, mid: +a.mean, hi: +a.max, color: C(3), tags: ['最低', '均值', '最高'] },
+    { label: '参考价', pts: mk.filter((r) => r.key.startsWith('ref_')).map((r) => ({ v: +r.value, t: r.label })), color: C(4) }
+  ].filter((r) => !r.pts || r.pts.length);
+  const W = Math.max(280, el.clientWidth || 300), rh = 64, top = 30, H = top + rows.length * rh + 24;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'DCF 三情景、投行目标价区间与参考价，对比现价');
+  const tip = d3.select(el).append('div').attr('class', 'bs-tip').style('opacity', 0);
+  const probe = svg.append('g').attr('class', 'bs-axis');
+  let lw = 0;
+  rows.forEach((r) => { lw = Math.max(lw, probe.append('text').text(r.label).node().getComputedTextLength()); });
+  probe.remove();
+  const l = Math.ceil(lw) + 14, rgt = 22;
+  const x = d3.scaleLinear().domain([0, d3.max([ps.bull, +a.max, m.price]) * 1.08]).nice().range([l, W - rgt]);
+  const g = svg.append('g');
+  const yEnd = top + rows.length * rh;
+  const ticks = x.ticks(W < 380 ? 4 : 8);
+  g.append('g').attr('class', 'bs-grid').selectAll('line').data(ticks).join('line').attr('x1', (t) => x(t)).attr('x2', (t) => x(t)).attr('y1', top - 6).attr('y2', yEnd);
+  g.append('g').attr('class', 'bs-axis').selectAll('text').data(ticks).join('text').attr('x', (t) => x(t)).attr('y', yEnd + 16).attr('text-anchor', 'middle').text((t) => '$' + t);
+  const lab = (xx, yy, t, anchor, bold) => g.append('text').attr('class', 'bs-vlabel').attr('x', xx).attr('y', yy).attr('text-anchor', anchor || 'middle').style('font-weight', bold ? 600 : null).text(t);
+  const tipOn = (sel, text) => sel
+    .on('mousemove', (ev) => { tip.style('opacity', 1).text(text); const [mx, my] = d3.pointer(ev, el); tip.style('left', Math.max(0, Math.min(mx + 10, el.clientWidth - 260)) + 'px').style('top', Math.max(0, my - 36) + 'px'); })
+    .on('mouseleave', () => tip.style('opacity', 0));
+  rows.forEach((r, i) => {
+    const yc = top + i * rh + rh / 2 + 6;
+    g.append('text').attr('x', l - 10).attr('y', yc).attr('dy', '0.32em').attr('text-anchor', 'end').style('fill', 'var(--color-fg)').style('font-size', '12px').text(r.label);
+    if (r.pts) {
+      r.pts.forEach((p, j) => {
+        tipOn(g.append('circle').attr('cx', x(p.v)).attr('cy', yc).attr('r', 6).style('fill', r.color), `${r.label} · ${p.t} $${p.v}`);
+        lab(x(p.v), j % 2 ? yc + 22 : yc - 12, `${p.t} $${p.v}`);
+      });
+      return;
+    }
+    tipOn(g.append('rect').attr('x', x(r.lo)).attr('width', Math.max(2, x(r.hi) - x(r.lo))).attr('y', yc - 7).attr('height', 14).attr('rx', 7).style('fill', r.color).style('opacity', 0.35),
+      `${r.label}：${r.tags[0]} $${r.lo} · ${r.tags[1]} $${d3.format('.2f')(r.mid)} · ${r.tags[2]} $${r.hi}`);
+    [[r.lo, r.tags[0]], [r.mid, r.tags[1]], [r.hi, r.tags[2]]].forEach(([v, t], j) => {
+      g.append('circle').attr('cx', x(v)).attr('cy', yc).attr('r', j === 1 ? 7 : 5).style('fill', r.color).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5);
+      lab(x(v), j === 1 ? yc - 13 : yc + 22, `${t} $${d3.format('.1f')(v)}`, null, j === 1);
+    });
+  });
+  g.append('line').attr('x1', x(m.price)).attr('x2', x(m.price)).attr('y1', top - 6).attr('y2', yEnd).style('stroke', C(1)).attr('stroke-width', 1.5).attr('stroke-dasharray', '5 3');
+  lab(x(m.price), top - 12, `现价 $${m.price}`, x(m.price) > W - 70 ? 'end' : 'middle', true);
+});
+
+dash.draw('tb-analysts', (tb) => { const r = BS.rowsOf('analysts'); if (!r) { tb.replaceChildren(); return; } BS.table(tb, r, [['firm'], ['rating'], ['rating_raw'], ['target', 'int'], ['date']], 'firm'); });
+dash.draw('tb-dcf', (tb) => { const r = BS.rowsOf('dcf'); if (!r) { tb.replaceChildren(); return; } BS.table(tb, r, [['label'], ['growth', 'p1'], ['adj_margin', 'p1'], ['ke', 'p1'], ['exit_multiple', 'p1'], ['fcf5', 'mn'], ['tv_share', 'p1'], ['per_share', 'usd'], ['upside', 'sp1']], 'scenario'); });
+dash.draw('tb-grid', (tb) => { const r = BS.rowsOf('dcf_grid'); if (!r) { tb.replaceChildren(); return; } BS.table(tb, r, [['multiple', 'p1'], ['ke_9', 'p1'], ['ke_10', 'p1'], ['ke_11', 'p1'], ['ke_12', 'p1']], 'multiple'); });
+dash.draw('tb-years', (tb) => { const r = BS.rowsOf('dcf_years'); if (!r) { tb.replaceChildren(); return; } BS.table(tb, r, [['year'], ['rev_base', 'mn'], ['fcf_bear', 'mn'], ['fcf_base', 'mn'], ['fcf_bull', 'mn'], ['pv_base', 'mn']], 'year'); });
+dash.draw('tb-fin', (tb) => { const r = BS.rowsOf('fin'); if (!r) { tb.replaceChildren(); return; } BS.table(tb, r, [['label'], ['revenue', 'mn'], ['gross_profit', 'mn'], ['operating_income', 'mn'], ['interest_expense', 'mn'], ['net_income', 'mn'], ['adj_net_income', 'mn'], ['ocf', 'mn'], ['capex', 'mn'], ['acquisitions', 'mn'], ['current_assets', 'mn'], ['current_liabilities', 'mn'], ['debt_current', 'mn'], ['debt_noncurrent', 'mn'], ['equity', 'mn'], ['cash', 'mn']], 'period'); });
+dash.draw('tb-ratios', (tb) => { const r = BS.rowsOf('ratios'); if (!r) { tb.replaceChildren(); return; } BS.table(tb, r, [['label'], ['gross_margin', 'p1'], ['op_margin', 'p1'], ['net_margin', 'p1'], ['adj_net_margin', 'p1'], ['roe', 'p1'], ['de', 'x2'], ['current_ratio', 'x2'], ['interest_cov', 'x2'], ['pe', 'p1'], ['fcf', 'mn']], 'period'); });
+</script>

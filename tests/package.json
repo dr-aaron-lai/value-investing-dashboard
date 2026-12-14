@@ -1,0 +1,10 @@
+{
+  "name": "value-investing-dashboard-tests",
+  "private": true,
+  "description": "Render check for the standalone dashboard",
+  "license": "MIT",
+  "devDependencies": {
+    "d3": "7.9.0",
+    "jsdom": "24.1.3"
+  }
+}

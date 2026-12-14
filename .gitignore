@@ -1,0 +1,8 @@
+# Python 字节码缓存（库内脚本统一 python -B，此处兜底）
+__pycache__/
+*.pyc
+
+# 本地工作目录与生成结果
+work/
+out/
+tests/node_modules/

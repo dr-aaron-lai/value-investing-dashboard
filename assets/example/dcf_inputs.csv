@@ -1,0 +1,4 @@
+scenario,label,growth,adj_margin,recurring_cost,tax,capex_pct,cost_of_debt,ke,exit_multiple
+bear,保守,4,21,1,21,3,4,10,14
+base,基准,7,23,1,21,3,4,9,18
+bull,乐观,10,25,0.5,21,3,4,8.5,22
