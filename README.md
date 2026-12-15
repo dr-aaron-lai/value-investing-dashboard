@@ -87,7 +87,7 @@ Field definitions are in [`references/csv-schema.md`](references/csv-schema.md),
 ## Data policy
 
 - Financial statements come only from primary sources: SEC, HKEX, CNINFO or company investor relations.
-- Prices, consensus estimates and analyst targets come from sources the user is licensed to use. The project contains no web scrapers and ships no third-party market data.
+- Prices, consensus estimates and analyst targets come from sources the user is licensed to use. By default the project scrapes no websites and ships no third-party market data; the only exception is the optional `--yahoo` mode above, for personal, non-commercial research.
 - Missing data is shown as missing, never estimated.
 
 ## Repository layout
